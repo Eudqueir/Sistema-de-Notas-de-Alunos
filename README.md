@@ -2,7 +2,7 @@
 1. Eduardo de Sousa Queiroz - Matrícula: 1260111987
 2. Artur Coelho Teixeira - Matrícula: 1260216526
 3. João Pedro Castro da Silva - Matrícula: 1260110826
-4. 
+4. Carlos Porto Côrte Real- 1260111823
 
 -------- Instruções para compilar o programa --------
 1. Abrir o Site: https://www.onlinegdb.com/
