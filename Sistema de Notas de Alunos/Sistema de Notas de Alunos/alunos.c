@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
+#include <ctype.h>
 
 int main() {
     int opcao;
@@ -37,8 +38,15 @@ int main() {
         printf("2. Visualizar alunos\n");
         printf("3. Sair\n");
         printf("----------------------------------------- \n");
-        printf("Escolha uma opção: ");
-        scanf("%d", &opcao);
+        
+        while(1) {
+            printf("Escolha uma opção: ");
+            if (scanf("%d", &opcao) == 1) {
+                break;
+        }
+        printf("Erro: digite apenas numeros inteiros!\n");
+        while (getchar() != '\n');
+    }
 // --------------------------------------------------------------------
         if (opcao == 1) {
             system(LIMPAR_TELA);
@@ -53,10 +61,33 @@ int main() {
                     }
                 }
                 alunos[i].matricula = maior + 1;
-                printf("Digite o nome completo do aluno: ");
-                scanf(" %49[^\n]", alunos[i].nome);
-                printf("Digite a idade do aluno: ");
-                scanf("%d", &alunos[i].idade);
+                int temNumero;
+                do{
+                    temNumero = 0;
+                    printf("Digite o nome completo do aluno: ");
+                    scanf(" %49[^\n]", alunos[i].nome);
+                    
+                    for (int k = 0; alunos[i].nome[k] != '\0'; k++) {
+                        if (isdigit((unsigned char)alunos[i].nome[k])) {
+                            temNumero = 1;
+                            break;
+                        }
+                    }
+                    
+                    if (temNumero) {
+                        printf("Erro: nome nao pode ter numero!\n");
+                    }
+                } while (temNumero);
+                
+                while (1) {
+                    printf("Digite a idade do aluno: ");
+                    if (scanf("%d", &alunos[i].idade) == 1) {
+                        break;
+                    }
+                    printf("Erro: digite apenas numeros inteiros!\n");
+                    while (getchar() != '\n');
+                }
+                
                 printf("Matrícula do aluno: %d\n", alunos[i].matricula);
                 printf("\nAluno cadastrado com sucesso!\n");
 
@@ -101,23 +132,58 @@ int main() {
                 printf("2. Modifique as notas de um aluno\n");
                 printf("3. Apague os dados de um aluno\n");
                 printf("4. Voltar ao menu principal\n");
-                printf("\nEscolha uma opção: ");
-                scanf("%d", &subopcao);
+                while (1) {
+                    printf("\nEscolha uma opção: ");
+                    if (scanf("%d", &subopcao) == 1) {
+                        break;
+                    }
+                    printf("Erro: digite apenas numeros inteiros!\n");
+                    while (getchar() != '\n');
+                }
             }
 // --------------------------------------------------------------------
             if (subopcao == 1) {
                 system(LIMPAR_TELA);
                 int matricula;
-                printf("Digite a matrícula do aluno que deseja modificar: ");
-                scanf("%d", &matricula);
+                while (1) {
+                    printf("Digite a matricula do aluno que deseja modificar: ");
+                    if (scanf("%d", &matricula) == 1) {
+                        break;
+                    }
+                printf("Erro: digite apenas numeros inteiros!\n");
+                while (getchar() != '\n');
+                }
+                
                 int encontrado = 0;
                 for (int j = 0; j < i; j++) {
                     if (alunos[j].matricula == matricula) {
                         encontrado = 1;
-                        printf("Digite o novo nome completo do aluno: ");
-                        scanf(" %49[^\n]", alunos[j].nome);
-                        printf("Digite a nova idade do aluno: ");
-                        scanf("%d", &alunos[j].idade);
+                        int temNumero;
+                        do {
+                            temNumero = 0;
+                            printf("Digite o novo nome completo do aluno: ");
+                            scanf(" %49[^\n]", alunos[j].nome);
+                            
+                            for (int k = 0; alunos[j].nome[k] != '\0'; k++) {
+                                if (isdigit((unsigned char)alunos[j].nome[k])) {
+                                    temNumero = 1;
+                                    break;
+                                }
+                            }
+                            
+                            if (temNumero) {
+                                printf("Erro: nome nao pode ter numero!\n");
+                            }
+                        } while (temNumero);
+                        
+                        while (1) {
+                            printf("Digite a nova idade do aluno: ");
+                            if (scanf("%d", &alunos[j].idade) == 1) {
+                                break;
+                            }
+                            printf("Erro: digite apenas numeros inteiros!\n");
+                            while (getchar() != '\n');
+                        }
                         printf("Aluno modificado com sucesso!\n");
                         arquivo = fopen("alunos.dat", "wb");
                         if (arquivo == NULL) {
@@ -146,16 +212,34 @@ int main() {
             } else if (subopcao == 2) {
                 system(LIMPAR_TELA);
                 int matricula;
-                printf("Digite a matrícula do aluno que deseja modificar as notas: ");
-                scanf("%d", &matricula);
+                while (1) {
+                    printf("Digite a matrícula do aluno que deseja modificar as notas: ");
+                    if (scanf("%d", &matricula) == 1) {
+                        break;
+                    }
+                    printf("Erro: digite apenas numeros inteiros!\n");
+                    while (getchar() != '\n');
+                }
                 int encontrado = 0;
                 for (int j = 0; j < i; j++) {
                     if (alunos[j].matricula == matricula) {
                         encontrado = 1;
-                        printf("Digite a nota do aluno no primeiro semestre: ");
-                        scanf("%f", &alunos[j].nota1);
-                        printf("Digite a nota do aluno no segundo semestre: ");
-                        scanf("%f", &alunos[j].nota2);
+                        while (1) {
+                            printf("Digite a nota do aluno no primeiro semestre: ");
+                            if (scanf("%f", &alunos[j].nota1) == 1 && alunos[j].nota1 >= 0 && alunos[j].nota1 <= 10) {
+                                break;
+                            }
+                            printf("Erro: digite uma nota valida entre 0 e 10!\n");
+                            while (getchar() != '\n');
+                        }
+                        while (1) {
+                            printf("Digite a nota do aluno no segundo semestre: ");
+                            if (scanf("%f", &alunos[j].nota2) == 1 && alunos[j].nota2 >= 0 && alunos[j].nota2 <= 10) {
+                                break;
+                            }
+                            printf("Erro: digite uma nota valida entre 0 e 10!\n");
+                            while (getchar() != '\n');
+                        }
                         alunos[j].resultado = ((alunos[j].nota1 + alunos[j].nota2) / 2);
                         printf("Notas modificadas com sucesso!\n");
                         arquivo = fopen("alunos.dat", "wb");
@@ -185,8 +269,15 @@ int main() {
             } else if (subopcao == 3) {
                 system(LIMPAR_TELA);
                 int matricula;
-                printf("Digite a matrícula do aluno que deseja apagar: ");
-                scanf("%d", &matricula);
+                while (1) {
+                    printf("Digite a matrícula do aluno que deseja apagar: ");
+                    if (scanf("%d", &matricula) == 1) {
+                        break;
+                    }
+                    printf("Erro: digite apenas numeros inteiros!\n");
+                    while (getchar() != '\n');
+                }
+                
                 int encontrado = 0;
                 for (int j = 0; j < i; j++) {
                     if (alunos[j].matricula == matricula) {
