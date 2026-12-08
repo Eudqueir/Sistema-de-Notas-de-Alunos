@@ -12,7 +12,7 @@
 5. Testar ele!
 
 
--------- Outras Informações --------
+-------- Outras Informações -------- 
 Fluxograma do projeto: https://drive.google.com/file/d/1jaHj_zuQbxvUnXxTPL-xM9lZgFtUPsjw/view?usp=drive_link
 
 Referências Usadas por Eduardo de Sousa Queiroz
