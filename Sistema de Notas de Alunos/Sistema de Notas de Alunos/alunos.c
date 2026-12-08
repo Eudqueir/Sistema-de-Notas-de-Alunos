@@ -81,10 +81,10 @@ int main() {
                 
                 while (1) {
                     printf("Digite a idade do aluno: ");
-                    if (scanf("%d", &alunos[i].idade) == 1) {
+                    if (scanf("%d", &alunos[i].idade) == 1 && alunos[i].idade >= 0 && alunos[i].idade <= 100) {
                         break;
                     }
-                    printf("Erro: digite apenas numeros inteiros!\n");
+                    printf("Erro: digite uma idade valida ate 100 anos!\n");
                     while (getchar() != '\n');
                 }
                 
@@ -178,10 +178,10 @@ int main() {
                         
                         while (1) {
                             printf("Digite a nova idade do aluno: ");
-                            if (scanf("%d", &alunos[j].idade) == 1) {
+                            if (scanf("%d", &alunos[j].idade) == 1 && alunos[j].idade >= 0 && alunos[j].idade <= 100) {
                                 break;
                             }
-                            printf("Erro: digite apenas numeros inteiros!\n");
+                            printf("Erro: digite uma idade valida entre 0 e 100!\n");
                             while (getchar() != '\n');
                         }
                         printf("Aluno modificado com sucesso!\n");
